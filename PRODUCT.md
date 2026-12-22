@@ -28,7 +28,7 @@ A complete, polished game built without a game framework: rendering, input, comb
 
 ## Capabilities and Constraints
 
-- Landing must coexist with the existing game: it lives inside `index.html` alongside menus, HUD, and Canvas gameplay. Scope of the redesign is the landing/hero surface only; in-game UI remains the incumbent look.
+- The launch screen, guided flight, menus, HUD, results and canvas gameplay share `index.html`. First-time players can fly immediately, skip the lesson or replay it later. Profile creation is optional.
 - Controls and features are fixed product truth: five sectors (Outer Rim → Chronos Rift), endgame chain (Endless, Convergence, Paradox Sovereign, Eternal Breach, NG+), five ship evolutions, cloud saves/leaderboards, offline-first behavior.
 - Technical constraints: no frontend build step; vanilla HTML/CSS/JS; Canvas 2D; Web Audio; localStorage.
 - **Open (creator must supply):** name/role, project dates, live/repo links beyond the Vercel URL, measurable results, preferred media. Do not fabricate any of these.

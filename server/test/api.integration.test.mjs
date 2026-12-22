@@ -61,6 +61,17 @@ suite('API integration', () => {
     assert.equal(duplicate.body.data.duplicate, true);
     const afterStaleRun = await request(app).get('/api/v1/profile').set('Authorization', `Bearer ${sessionToken}`).expect(200);
     assert.equal(afterStaleRun.body.data.profile.save.meta.credits, 500);
+    const guestRun = { ...run, score: 1500, clientEventId: crypto.randomUUID(), scoreOnly: true, baseRevision: afterStaleRun.body.data.profile.revision };
+    const imported = await request(app).post('/api/v1/runs').set('Authorization', `Bearer ${sessionToken}`).send(guestRun).expect(201);
+    assert.equal(imported.body.data.profile.save.meta.credits, 500);
+    assert.equal(imported.body.data.profile.bestScore, 5000);
+
+    const replay = { ...guestRun, clientEventId: crypto.randomUUID() };
+    const concurrent = await Promise.all([replay, replay, { ...replay, clientEventId: crypto.randomUUID() }].map(body =>
+      request(app).post('/api/v1/runs').set('Authorization', `Bearer ${sessionToken}`).send(body)));
+    assert.deepEqual(concurrent.map(r => r.status).sort(), [200, 201, 201]);
+    assert.ok(concurrent.every(r => r.body.data.profile.save.meta.credits === 500));
+    assert.equal(Math.max(...concurrent.map(r => r.body.data.profile.revision)), imported.body.data.profile.revision + 2);
 
     const board = await request(app).get('/api/v1/leaderboard?limit=10').expect(200);
     assert.ok(board.body.data.entries.some(entry => entry.displayName === 'TESTER' && entry.score === 5000));
@@ -85,7 +96,11 @@ suite('API integration', () => {
     const restoredBoard = await request(app).get('/api/v1/leaderboard?limit=10').expect(200);
     assert.ok(restoredBoard.body.data.entries.some(entry => entry.displayName === 'STARCADE' && entry.score === 5000));
 
-    const recovered = await request(app).post('/api/v1/pilots/recover').send({ recoveryCode }).expect(200);
+    const rotated = await request(app).post('/api/v1/profile/recovery-code').set('Authorization', `Bearer ${sessionToken}`).expect(200);
+    const afterRotation = await request(app).get('/api/v1/profile').set('Authorization', `Bearer ${sessionToken}`).expect(200);
+    assert.equal(afterRotation.body.data.profile.revision, renamed.body.data.profile.revision);
+    const recovered = await request(app).post('/api/v1/pilots/recover').send({ recoveryCode: rotated.body.data.recoveryCode }).expect(200);
+    await request(app).post('/api/v1/pilots/recover').send({ recoveryCode: rotated.body.data.recoveryCode }).expect(401);
     assert.notEqual(recovered.body.data.recoveryCode, recoveryCode);
     await request(app).post('/api/v1/pilots/recover').send({ recoveryCode }).expect(401);
 
@@ -93,7 +108,7 @@ suite('API integration', () => {
     await request(app).delete(`/api/v1/admin/pilots/${pilotId}`).set('Authorization', `Bearer ${adminToken}`).send({ confirmTag: 'WRONG#0000', reason: 'Integration deletion test' }).expect(400);
     const deletion = await request(app).delete(`/api/v1/admin/pilots/${pilotId}`).set('Authorization', `Bearer ${adminToken}`).send({ confirmTag: pilotTag, reason: 'Integration deletion test' }).expect(200);
     assert.equal(deletion.body.data.deleted, true);
-    assert.equal(deletion.body.data.pilot.cascade.runs, 1);
+    assert.equal(deletion.body.data.pilot.cascade.runs, 4);
     assert.ok(deletion.body.data.pilot.cascade.sessions >= 2);
     await request(app).get('/api/v1/profile').set('Authorization', `Bearer ${sessionToken}`).expect(401);
     await request(app).get(`/api/v1/admin/pilots/${pilotId}`).set('Authorization', `Bearer ${adminToken}`).expect(404);

@@ -5,7 +5,13 @@ primary_target: "index.html"
 related_targets: []
 ---
 
-# Surface brief — landing / hero (index.html `#menu`)
+# Game interface
+
+The approved whole-game update extends the Chronograph Plate across launch, training, combat, equipment, progression and results. The menu shows the ship inside a working dial with a red seconds hand, the current sector and a primary Play action. Players can start without a profile. Guided flight teaches movement, firing and Time Fracture in the arena. See `DESIGN.md` for the current interface and `README.md` for gameplay.
+
+## Archived launch brief
+
+The following design decisions describe the original landing screen. The approved whole-game plan supersedes its scope, copy and element IDs.
 
 ## Scope & mode
 

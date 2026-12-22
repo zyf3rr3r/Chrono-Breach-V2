@@ -1,0 +1,462 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-22T16:19:18+00:00",
+  "title": "Design System: CHRONO//BREACH V2",
+  "extensions": {
+    "colorMeta": {
+      "signal": {
+        "role": "primary",
+        "displayName": "Signal Red",
+        "tonalRamp": [
+          "oklch(15% 0.17890 31.35)",
+          "oklch(26% 0.17890 31.35)",
+          "oklch(38% 0.17890 31.35)",
+          "oklch(49% 0.17890 31.35)",
+          "oklch(61% 0.17890 31.35)",
+          "oklch(72% 0.17890 31.35)",
+          "oklch(84% 0.17890 31.35)",
+          "oklch(95% 0.17890 31.35)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Cream Paper",
+        "tonalRamp": [
+          "oklch(15% 0.01239 91.52)",
+          "oklch(26% 0.01239 91.52)",
+          "oklch(38% 0.01239 91.52)",
+          "oklch(49% 0.01239 91.52)",
+          "oklch(61% 0.01239 91.52)",
+          "oklch(72% 0.01239 91.52)",
+          "oklch(84% 0.01239 91.52)",
+          "oklch(95% 0.01239 91.52)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Blue-Black Ink",
+        "tonalRamp": [
+          "oklch(15% 0.02126 251.74)",
+          "oklch(26% 0.02126 251.74)",
+          "oklch(38% 0.02126 251.74)",
+          "oklch(49% 0.02126 251.74)",
+          "oklch(61% 0.02126 251.74)",
+          "oklch(72% 0.02126 251.74)",
+          "oklch(84% 0.02126 251.74)",
+          "oklch(95% 0.02126 251.74)"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Cockpit Slate",
+        "tonalRamp": [
+          "oklch(15% 0.02400 251.59)",
+          "oklch(26% 0.02400 251.59)",
+          "oklch(38% 0.02400 251.59)",
+          "oklch(49% 0.02400 251.59)",
+          "oklch(61% 0.02400 251.59)",
+          "oklch(72% 0.02400 251.59)",
+          "oklch(84% 0.02400 251.59)",
+          "oklch(95% 0.02400 251.59)"
+        ]
+      },
+      "card": {
+        "role": "neutral",
+        "displayName": "Equipment Slate",
+        "tonalRamp": [
+          "oklch(15% 0.02930 247.11)",
+          "oklch(26% 0.02930 247.11)",
+          "oklch(38% 0.02930 247.11)",
+          "oklch(49% 0.02930 247.11)",
+          "oklch(61% 0.02930 247.11)",
+          "oklch(72% 0.02930 247.11)",
+          "oklch(84% 0.02930 247.11)",
+          "oklch(95% 0.02930 247.11)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Steel Divider",
+        "tonalRamp": [
+          "oklch(15% 0.02576 252.72)",
+          "oklch(26% 0.02576 252.72)",
+          "oklch(38% 0.02576 252.72)",
+          "oklch(49% 0.02576 252.72)",
+          "oklch(61% 0.02576 252.72)",
+          "oklch(72% 0.02576 252.72)",
+          "oklch(84% 0.02576 252.72)",
+          "oklch(95% 0.02576 252.72)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted Steel",
+        "tonalRamp": [
+          "oklch(15% 0.02116 243.48)",
+          "oklch(26% 0.02116 243.48)",
+          "oklch(38% 0.02116 243.48)",
+          "oklch(49% 0.02116 243.48)",
+          "oklch(61% 0.02116 243.48)",
+          "oklch(72% 0.02116 243.48)",
+          "oklch(84% 0.02116 243.48)",
+          "oklch(95% 0.02116 243.48)"
+        ]
+      },
+      "cy": {
+        "role": "secondary",
+        "displayName": "Instrument Cyan",
+        "tonalRamp": [
+          "oklch(15% 0.05559 209.05)",
+          "oklch(26% 0.05559 209.05)",
+          "oklch(38% 0.05559 209.05)",
+          "oklch(49% 0.05559 209.05)",
+          "oklch(61% 0.05559 209.05)",
+          "oklch(72% 0.05559 209.05)",
+          "oklch(84% 0.05559 209.05)",
+          "oklch(95% 0.05559 209.05)"
+        ]
+      },
+      "hover": {
+        "role": "secondary",
+        "displayName": "Hover Cyan",
+        "tonalRamp": [
+          "oklch(15% 0.04385 203.54)",
+          "oklch(26% 0.04385 203.54)",
+          "oklch(38% 0.04385 203.54)",
+          "oklch(49% 0.04385 203.54)",
+          "oklch(61% 0.04385 203.54)",
+          "oklch(72% 0.04385 203.54)",
+          "oklch(84% 0.04385 203.54)",
+          "oklch(95% 0.04385 203.54)"
+        ]
+      },
+      "selected": {
+        "role": "secondary",
+        "displayName": "Selection Mint",
+        "tonalRamp": [
+          "oklch(15% 0.05307 187.34)",
+          "oklch(26% 0.05307 187.34)",
+          "oklch(38% 0.05307 187.34)",
+          "oklch(49% 0.05307 187.34)",
+          "oklch(61% 0.05307 187.34)",
+          "oklch(72% 0.05307 187.34)",
+          "oklch(84% 0.05307 187.34)",
+          "oklch(95% 0.05307 187.34)"
+        ]
+      },
+      "equipped": {
+        "role": "secondary",
+        "displayName": "Equipped Teal",
+        "tonalRamp": [
+          "oklch(15% 0.03146 223.27)",
+          "oklch(26% 0.03146 223.27)",
+          "oklch(38% 0.03146 223.27)",
+          "oklch(49% 0.03146 223.27)",
+          "oklch(61% 0.03146 223.27)",
+          "oklch(72% 0.03146 223.27)",
+          "oklch(84% 0.03146 223.27)",
+          "oklch(95% 0.03146 223.27)"
+        ]
+      },
+      "focus": {
+        "role": "secondary",
+        "displayName": "Focus Peach",
+        "tonalRamp": [
+          "oklch(15% 0.11737 53.56)",
+          "oklch(26% 0.11737 53.56)",
+          "oklch(38% 0.11737 53.56)",
+          "oklch(49% 0.11737 53.56)",
+          "oklch(61% 0.11737 53.56)",
+          "oklch(72% 0.11737 53.56)",
+          "oklch(84% 0.11737 53.56)",
+          "oklch(95% 0.11737 53.56)"
+        ]
+      },
+      "tab": {
+        "role": "secondary",
+        "displayName": "Tab Coral",
+        "tonalRamp": [
+          "oklch(15% 0.17159 32.81)",
+          "oklch(26% 0.17159 32.81)",
+          "oklch(38% 0.17159 32.81)",
+          "oklch(49% 0.17159 32.81)",
+          "oklch(61% 0.17159 32.81)",
+          "oklch(72% 0.17159 32.81)",
+          "oklch(84% 0.17159 32.81)",
+          "oklch(95% 0.17159 32.81)"
+        ]
+      },
+      "health": {
+        "role": "secondary",
+        "displayName": "Health Coral",
+        "tonalRamp": [
+          "oklch(15% 0.17259 29.55)",
+          "oklch(26% 0.17259 29.55)",
+          "oklch(38% 0.17259 29.55)",
+          "oklch(49% 0.17259 29.55)",
+          "oklch(61% 0.17259 29.55)",
+          "oklch(72% 0.17259 29.55)",
+          "oklch(84% 0.17259 29.55)",
+          "oklch(95% 0.17259 29.55)"
+        ]
+      },
+      "level": {
+        "role": "secondary",
+        "displayName": "Level Blue",
+        "tonalRamp": [
+          "oklch(15% 0.10678 236.08)",
+          "oklch(26% 0.10678 236.08)",
+          "oklch(38% 0.10678 236.08)",
+          "oklch(49% 0.10678 236.08)",
+          "oklch(61% 0.10678 236.08)",
+          "oklch(72% 0.10678 236.08)",
+          "oklch(84% 0.10678 236.08)",
+          "oklch(95% 0.10678 236.08)"
+        ]
+      },
+      "energy": {
+        "role": "secondary",
+        "displayName": "Energy Yellow",
+        "tonalRamp": [
+          "oklch(15% 0.11647 92.41)",
+          "oklch(26% 0.11647 92.41)",
+          "oklch(38% 0.11647 92.41)",
+          "oklch(49% 0.11647 92.41)",
+          "oklch(61% 0.11647 92.41)",
+          "oklch(72% 0.11647 92.41)",
+          "oklch(84% 0.11647 92.41)",
+          "oklch(95% 0.11647 92.41)"
+        ]
+      },
+      "charge": {
+        "role": "secondary",
+        "displayName": "Charge Gold",
+        "tonalRamp": [
+          "oklch(15% 0.13332 95.32)",
+          "oklch(26% 0.13332 95.32)",
+          "oklch(38% 0.13332 95.32)",
+          "oklch(49% 0.13332 95.32)",
+          "oklch(61% 0.13332 95.32)",
+          "oklch(72% 0.13332 95.32)",
+          "oklch(84% 0.13332 95.32)",
+          "oklch(95% 0.13332 95.32)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Wordmark",
+        "purpose": "Two lines on wide screens and one on narrow screens."
+      },
+      "headline": {
+        "displayName": "Screen heading",
+        "purpose": "Uppercase panel titles and results."
+      },
+      "launch": {
+        "displayName": "Launch action",
+        "purpose": "Large Play and Loadout buttons."
+      },
+      "title": {
+        "displayName": "Equipment name",
+        "purpose": "Skill, shard and upgrade names."
+      },
+      "body": {
+        "displayName": "Description",
+        "purpose": "Readable explanations of effects and controls."
+      },
+      "action": {
+        "displayName": "Panel action",
+        "purpose": "Primary and secondary controls on dark panels."
+      },
+      "label": {
+        "displayName": "Instrument label",
+        "purpose": "Costs, ownership state and equipped items."
+      }
+    },
+    "shadows": [
+      {
+        "name": "lesson",
+        "value": "0 2px 5px #030b10",
+        "purpose": "Text shadow beneath the guided flight instruction."
+      },
+      {
+        "name": "arena-message",
+        "value": "0 2px 4px #000",
+        "purpose": "Text shadow beneath combat announcements."
+      },
+      {
+        "name": "callsign-focus",
+        "value": "0 0 18px rgba(87,233,255,.25)",
+        "purpose": "Focus feedback for the run results callsign field."
+      }
+    ],
+    "motion": [
+      {
+        "name": "seconds-hand",
+        "value": "6deg/s",
+        "purpose": "A full sweep each minute while the launch screen is visible."
+      },
+      {
+        "name": "slow-hand",
+        "value": "0.78deg/s",
+        "purpose": "Hover or keyboard focus on the practice dial. Reduced motion stops the hand."
+      },
+      {
+        "name": "panel-action",
+        "value": "background .14s, color .14s",
+        "purpose": "Button and category state changes."
+      },
+      {
+        "name": "hud",
+        "value": "opacity .3s",
+        "purpose": "Reveal the flight instruments."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact-hud",
+        "value": "(max-width:970px), (max-height:550px)"
+      },
+      {
+        "name": "stacked-balances",
+        "value": "(max-width:930px)"
+      },
+      {
+        "name": "equipped-summary",
+        "value": "(max-width:920px)"
+      },
+      {
+        "name": "sector-list",
+        "value": "(max-width:920px), (max-height:540px)"
+      },
+      {
+        "name": "stacked-launch",
+        "value": "(max-width:720px) and (orientation:portrait), (max-width:580px)"
+      },
+      {
+        "name": "full-screen-equipment",
+        "value": "(max-width:700px), (max-height:520px)"
+      },
+      {
+        "name": "short-launch",
+        "value": "(max-width:580px) and (max-height:660px)"
+      },
+      {
+        "name": "landscape-launch",
+        "value": "(max-height:540px) and (min-width:581px)"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Play",
+      "kind": "button",
+      "refersTo": "play",
+      "description": "Start a flight from the launch plate.",
+      "html": "<button type=\"button\" class=\"ds-play\">Play<svg width=\"25\" height=\"22\" viewBox=\"0 0 25 22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" aria-hidden=\"true\"><path d=\"M0 11h23M13 1l10 10-10 10\"/></svg></button>",
+      "css": ".ds-play{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;border-radius:0;font:800 clamp(22px,2vw,32px)/1 var(--face,Shoulders,'Arial Narrow',sans-serif);letter-spacing:.025em;text-transform:uppercase;min-height:clamp(54px,7.5vh,72px);padding:0 clamp(21px,2.4vw,38px);border:1.5px solid var(--signal,#bd321e);background:var(--signal,#bd321e);color:var(--paper,#f1eee5);gap:clamp(26px,4vw,84px)}.ds-play:hover{background:var(--ink,#141c25);border-color:var(--ink,#141c25);color:var(--paper,#f1eee5)}.ds-play:focus-visible{outline:3px solid var(--signal,#bd321e);outline-offset:3px}@media(max-width:720px) and (orientation:portrait),(max-width:580px){.ds-play{padding:0 10px;min-height:50px;font-size:21px;gap:14px}}"
+    },
+    {
+      "name": "Loadout",
+      "kind": "button",
+      "refersTo": "loadout",
+      "description": "Open equipment from the launch plate.",
+      "html": "<button type=\"button\" class=\"ds-loadout\">Loadout</button>",
+      "css": ".ds-loadout{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;border-radius:0;font:800 clamp(22px,2vw,32px)/1 var(--face,Shoulders,'Arial Narrow',sans-serif);letter-spacing:.025em;text-transform:uppercase;min-height:clamp(54px,7.5vh,72px);padding:0 clamp(21px,2.4vw,38px);border:1.5px solid var(--ink,#141c25);background:transparent;color:var(--ink,#141c25);gap:clamp(26px,4vw,84px)}.ds-loadout:hover{background:var(--ink,#141c25);border-color:var(--ink,#141c25);color:var(--paper,#f1eee5)}.ds-loadout:focus-visible{outline:3px solid var(--signal,#bd321e);outline-offset:3px}@media(max-width:720px) and (orientation:portrait),(max-width:580px){.ds-loadout{padding:0 10px;min-height:50px;font-size:21px;gap:14px}}"
+    },
+    {
+      "name": "Start sector",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Confirm the flight in the equipment footer.",
+      "html": "<div style=\"background:#0c131e;padding:12px 24px\"><button type=\"button\" class=\"ds-start\">Start sector 1</button></div>",
+      "css": ".ds-start{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink,#141c25);background:var(--paper,#f1eee5);border:1px solid transparent;min-height:44px;border-radius:2px;padding:11px 18px;font:750 14px/1.25 'Segoe UI',sans-serif;letter-spacing:.025em;transition:background .14s,color .14s}.ds-start:not(:disabled):hover{color:var(--ink,#141c25);background:#bde7eb;border-color:#bde7eb}.ds-start:disabled{opacity:.55;cursor:not-allowed}.ds-start:focus-visible{outline:3px solid #ffae79;outline-offset:3px}@media(prefers-reduced-motion:reduce){.ds-start{transition:none}}"
+    },
+    {
+      "name": "Back",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Return without starting a run.",
+      "html": "<div style=\"background:#0c131e;padding:12px 24px\"><button type=\"button\" class=\"ds-back\">Back</button></div>",
+      "css": ".ds-back{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:var(--paper,#f1eee5);background:transparent;border:1px solid #697683;min-height:44px;border-radius:2px;padding:11px 18px;font:750 14px/1.25 'Segoe UI',sans-serif;letter-spacing:.025em;transition:background .14s,color .14s}.ds-back:not(:disabled):hover{color:var(--ink,#141c25);background:#bde7eb;border-color:#bde7eb}.ds-back:disabled{opacity:.55;cursor:not-allowed}.ds-back:focus-visible{outline:3px solid #ffae79;outline-offset:3px}@media(prefers-reduced-motion:reduce){.ds-back{transition:none}}"
+    },
+    {
+      "name": "Pilot callsign",
+      "kind": "input",
+      "refersTo": "callsign",
+      "description": "Optional callsign for saving a run.",
+      "html": "<input class=\"ds-callsign\" aria-label=\"Pilot callsign\" maxlength=\"12\" placeholder=\"ENTER CALLSIGN\" autocomplete=\"off\">",
+      "css": ".ds-callsign{box-sizing:border-box;background:#07101e;border:1px solid #28415d;border-radius:2px;padding:12px 20px;color:#fff;font:800 16px 'Segoe UI',Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;width:210px;max-width:100%;text-align:center;caret-color:#ff8a6c}.ds-callsign::placeholder{color:#a8b3c0}.ds-callsign:focus,.ds-callsign:focus-visible{outline:none;border-color:var(--cy,#aee3ec);box-shadow:0 0 18px rgba(87,233,255,.25)}"
+    },
+    {
+      "name": "Equipment categories",
+      "kind": "nav",
+      "refersTo": "category",
+      "description": "Underline the selected filter in the loadout.",
+      "html": "<nav class=\"ds-tabs\" aria-label=\"Loadout categories\"><button type=\"button\" aria-pressed=\"true\">Tactical</button><button type=\"button\" aria-pressed=\"false\">Chrono</button><button type=\"button\" aria-pressed=\"false\">Shards <span>0/3</span></button></nav>",
+      "css": ".ds-tabs{display:flex;flex-wrap:wrap;gap:10px;padding:0 24px;align-items:center;background:#101923;border-bottom:1px solid var(--rule,#46515e)}.ds-tabs button{cursor:pointer;display:inline-flex;gap:9px;align-items:center;min-height:46px;padding:13px 12px;font:650 14px/1.25 'Segoe UI',sans-serif;letter-spacing:.01em;border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;color:var(--muted,#b4c1cc);transition:background .14s,color .14s}.ds-tabs button[aria-pressed=true]{color:#ffe5dc;border-color:#ff775c}.ds-tabs button:hover{background:#243543;color:white}.ds-tabs button:focus-visible{outline:3px solid #ffae79;outline-offset:3px}@media(prefers-reduced-motion:reduce){.ds-tabs button{transition:none}}@media(max-width:700px),(max-height:520px){.ds-tabs{gap:5px;padding:0 10px}.ds-tabs button{padding:10px 6px;font-size:13px}}"
+    },
+    {
+      "name": "Equipped tactical skill",
+      "kind": "card",
+      "refersTo": "skill-equipped",
+      "description": "The active skill includes its effect and cooldown.",
+      "html": "<div class=\"ds-skill\"><div class=\"ds-head\"><svg aria-hidden=\"true\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 10h11a7 7 0 0 1 7 7v3M9 4l-6 6 6 6\"/></svg><div>ZERO PARRY<small>EQUIPPED</small></div><small>ACTIVE</small></div><p>Reflect nearby enemy bullets as 3× damage shots. Perfect timing briefly slows time.</p><div class=\"ds-stat\">COOLDOWN 2.2s • REFLECT</div><button type=\"button\" disabled>EQUIPPED</button></div>",
+      "css": ".ds-skill{display:flex;flex-direction:column;align-items:stretch;border:1px solid #b0e3dd;border-radius:3px;background:#1a3038;padding:16px}.ds-head{display:flex;align-items:center;gap:8px;color:#fff27a;font:750 18px/1.15 var(--face,Shoulders,'Arial Narrow',sans-serif);letter-spacing:.02em}.ds-head small{display:block;color:var(--muted,#b4c1cc);font:12px/1.4 var(--mono,Fragment,Consolas,monospace);letter-spacing:0}.ds-head>small{margin-left:auto;font-size:11px}.ds-skill p{font:15px/1.4 'Segoe UI',Arial,sans-serif;color:#cad3dd;margin:10px 0}.ds-stat{font:12px/1.5 var(--mono,Fragment,Consolas,monospace);color:#b0e3dd;margin-bottom:12px}.ds-skill button:disabled{min-height:42px;padding:9px;border-radius:2px;border:1px solid transparent;background:#214549;color:#c9ffed;font:750 13px/1.25 'Segoe UI',sans-serif;letter-spacing:.025em;cursor:not-allowed}"
+    },
+    {
+      "name": "Timed effect",
+      "kind": "chip",
+      "refersTo": "power",
+      "description": "An active effect shows the seconds remaining.",
+      "html": "<span class=\"ds-power\">AEGIS 2s</span>",
+      "css": ".ds-power{display:inline-block;border:1px solid currentColor;border-radius:99px;background:rgba(6,12,23,.8);color:#5ce8ff;padding:4px 11px;font:900 10px 'Segoe UI',Arial,sans-serif;letter-spacing:.1em}@media(max-width:970px),(max-height:550px){.ds-power{padding:2px;font-size:11px;letter-spacing:0}}"
+    },
+    {
+      "name": "Chrono charge",
+      "kind": "custom",
+      "refersTo": "charge-ring",
+      "description": "A partly charged Q ability in the desktop HUD.",
+      "html": "<div class=\"ds-chrono\" style=\"--charge:65%\"><div class=\"ds-key\">Q</div><div>TIME FRACTURE</div><div class=\"ds-cooldown\">65%</div></div>",
+      "css": ".ds-chrono{display:inline-grid;grid-template-columns:auto 1fr;align-items:center;gap:3px 9px;padding:8px 12px;background:#09101cde;border:1px solid #566372;color:var(--paper,#f1eee5);font:12px/1.1 var(--mono,Fragment,Consolas,monospace)}.ds-key{grid-row:1/3;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;font:1000 12px 'Segoe UI',Arial,sans-serif;letter-spacing:.08em;background:radial-gradient(circle,#0d1726 55%,transparent 58%),conic-gradient(#ffe375 var(--charge,0%),#50667b 0)}.ds-cooldown{color:#ffb3c0}"
+    },
+    {
+      "name": "Practice dial",
+      "kind": "custom",
+      "refersTo": "practice-dial",
+      "description": "Static view of the training control with the actual ship and dial artwork.",
+      "html": "<button type=\"button\" class=\"ds-dial\" aria-label=\"Practice Time Fracture in flight training\" title=\"Play flight training\"> <svg viewBox=\"0 0 480 480\" aria-hidden=\"true\"> <defs> <pattern id=\"ds-crosses\" width=\"24\" height=\"24\" patternUnits=\"userSpaceOnUse\"> <path d=\"M12 9v6m-3-3h6\" stroke=\"#41494c\" stroke-width=\".65\" opacity=\".38\"/> </pattern> <pattern id=\"ds-hatch\" width=\"4\" height=\"4\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(42)\"> <path d=\"M0 0V4\" stroke=\"currentColor\" stroke-width=\"1.4\"/> </pattern> <g id=\"ds-foil\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linejoin=\"round\" fill=\"var(--paper,#f1eee5)\"> <path d=\"M-16-64 -34-36 -50-19 -101 67 -104 91 -42 62 -26 81 -16 49Z\"/> <path d=\"M-51-15 -94 66 -71 54 -43-1Z\" fill=\"currentColor\"/> <path d=\"M-40-5 -71 54 -40 37Z\" fill=\"url(#ds-hatch)\" stroke-width=\"1\"/> <path d=\"M-48 25 -67 60 -45 49 -37 27Z\" fill=\"var(--signal,#bd321e)\" stroke=\"none\"/> <path d=\"M-96 76 -47 53 -46 57 -93 80Z M-42 48 -23 32 -29 74Z\" fill=\"currentColor\"/> <path d=\"M-49-55 -53-23 -55-8 -40-23 -42-32Z\" fill=\"currentColor\"/> <path d=\"M-48-38v-29m-1 3v-11M-96 57 -79 21\" stroke-width=\"1\"/> <path d=\"M-26-59 -36-30 -37 35 -29 64 -19 69 -13 17 -16-47Z\"/> <path d=\"M-33-23 -27-49 -19-33 -29-28 -32 13 -21 29 -24 46 -33 34Z\" fill=\"#899499\"/> <path d=\"M-29-15h13m-13 6h13m-13 6h13m-13 6h13m-13 6h13\" stroke-width=\"3\"/> <path d=\"M-47 63 -56 125 -33 67Z\" fill=\"currentColor\"/> <path d=\"M-44 68 -50 107 -37 68Z\" fill=\"var(--signal,#bd321e)\" stroke=\"none\"/> <path d=\"M-43 84 -57 149m16-52-7 39\" stroke-width=\".7\"/> <path d=\"M-80 65v4m4-6v4m4-6v4M-23-39v6\"/> </g> </defs> <rect width=\"480\" height=\"480\" fill=\"url(#ds-crosses)\"/> <g transform=\"translate(240 240)\" fill=\"none\" stroke=\"currentColor\"> <circle r=\"201\" stroke-width=\".7\"/><circle r=\"192\" stroke-width=\"6\" stroke-dasharray=\"1 9.053\"/> <circle r=\"188\" stroke-width=\"14\" stroke-dasharray=\"1.6 18.087\"/> <circle r=\"186\" stroke-width=\"18\" stroke-dasharray=\"4 93.389\"/> <circle r=\"158\" stroke-dasharray=\"2 4\" opacity=\".55\"/> <circle r=\"135\" opacity=\".25\"/><path d=\"M-207 0H207M0-207V207\" stroke-width=\".65\"/> <path d=\"M-210-192v-18h18M210-192v-18h-18M-210 192v18h18M210 192v18h-18\"/> <path d=\"M-204 0a204 204 0 0 1 102-176.7\" stroke=\"var(--signal,#bd321e)\" stroke-width=\"4\"/> <path d=\"M-155-107h49m-66 200h37m278-174h31m-35 179h34\" stroke-width=\".8\"/> </g> <g class=\"ds-numbers\" text-anchor=\"middle\" fill=\"currentColor\"> <text x=\"240\" y=\"29\">00</text><text x=\"457\" y=\"245\">15</text> <text x=\"240\" y=\"462\">30</text><text x=\"23\" y=\"245\">45</text> </g> <g id=\"ds-secondsHand\" transform=\"rotate(-42 240 240)\" stroke=\"var(--signal,#bd321e)\" stroke-width=\"2\"> <path d=\"M240 463V15\"/><circle cx=\"240\" cy=\"28\" r=\"5\" fill=\"var(--signal,#bd321e)\"/> </g> <g transform=\"translate(240 240) rotate(29)\"> <use href=\"#ds-foil\"/><use href=\"#ds-foil\" transform=\"scale(-1 1)\"/> <g stroke=\"currentColor\" stroke-width=\"2\" fill=\"var(--paper,#f1eee5)\"> <path d=\"M0-171 -7-116 -19-59 -22 1 -16 65 0 80 16 65 22 1 19-59 7-116Z\"/> <path d=\"M0-132 -6-96 -14-47 -8-27H8L14-47 6-96Z M-14 29H14L11 61H-11Z\" fill=\"currentColor\"/> <path d=\"M0-108 -11-46 0-51Z\" fill=\"#a2afb3\" stroke=\"none\"/> <path d=\"M0-126V-190M-9-38 0-44 9-38\" stroke-width=\"1\"/> <path d=\"M-11 67 -16 79 -11 87H11L16 79 11 67Z\"/> <path d=\"M-10 74H10m-22 5h24\"/> <path d=\"M-9 92 0 152 9 92Z\" fill=\"var(--signal,#bd321e)\" stroke=\"none\"/> <path d=\"M-4 94 0 121 4 94Z\" stroke=\"none\"/> <circle r=\"20\"/><circle r=\"14\" fill=\"url(#ds-hatch)\"/> <circle r=\"9\" fill=\"var(--signal,#bd321e)\" stroke=\"var(--paper,#f1eee5)\"/> <path d=\"M-7 36h14m-14 5h14m-14 5h14m-14 5h14\" stroke=\"var(--paper,#f1eee5)\" stroke-width=\"1\"/> </g> </g> </svg> <span class=\"ds-readout\"><span>Q</span> Time Fracture <b>4.2 s</b></span> </button>",
+      "css": ".ds-dial{display:block;background:var(--paper,#f1eee5);border:0;padding:0;cursor:pointer;width:min(100%,64vh,760px);color:var(--ink,#141c25)}.ds-dial svg{display:block;width:100%;height:auto;overflow:visible}.ds-numbers{font:12px var(--mono,Fragment,Consolas,monospace)}.ds-readout{display:flex;align-items:center;justify-content:center;white-space:nowrap;gap:10px;margin-top:8px;font:13px/1.45 var(--mono,Fragment,Consolas,monospace);text-transform:uppercase}.ds-readout span{padding:2px 6px;border:1px solid currentColor;border-radius:2px}.ds-readout b,.ds-dial:hover .ds-readout{color:var(--signal,#bd321e)}.ds-dial:focus-visible{outline:3px solid var(--signal,#bd321e);outline-offset:3px}@media(pointer:coarse){.ds-readout span{display:none}.ds-readout:before{content:\"Practice\";text-decoration:underline;text-underline-offset:3px}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Chronograph Plate",
+    "overview": "The launch screen looks like a printed instrument face. A red hand sweeps behind the ship. The same red marks the double slash and Play, tying the game's name to the action that starts a run.\n\nIn flight, the ship and incoming fire need the strongest contrast. The arena goes dark, the gauges move to the edges and the dial returns as a charge indicator. Condensed headings and monospaced measurements carry through to equipment, settings and results.",
+    "keyCharacteristics": [
+      "Fine registration marks, hatched wings and graduated rings in inline SVG.",
+      "Large, closely set titles beside compact numerical readouts.",
+      "A clear aiming area with instructions and controls around its edges."
+    ],
+    "rules": [
+      {
+        "name": "The Status Rule",
+        "body": "Pair each status color with a value, label or shape. A player can read “Equipped” without recognizing the mint border.",
+        "section": "colors"
+      },
+      {
+        "name": "The Plate Rule",
+        "body": "Keep the launch artwork flat. Use ticks, hatching and stroke weight to describe the ship and dial.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep the double slash and V2 visible when the wordmark changes line count.",
+      "Do show the actual equipped skill, charge and cooldown in flight.",
+      "Do keep keyboard focus visible and touch controls clear of the ship."
+    ],
+    "donts": [
+      "Don't put a profile form between a guest and Play.",
+      "Don't make the player rely on the moving hand to find practice or read the duration."
+    ]
+  }
+}

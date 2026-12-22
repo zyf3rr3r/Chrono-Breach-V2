@@ -113,7 +113,8 @@ export function createApp(db: Database, config: AppConfig) {
       const recoveryCode = newRecoveryCode();
       await db.transaction(async tx => {
         await tx.delete(sessions).where(and(eq(sessions.pilotId, request.pilot!.id), sql`${sessions.id} <> ${request.sessionId!}`));
-        await tx.update(pilots).set({ recoveryHash: hashSecret(normalizeRecoveryCode(recoveryCode), config.RECOVERY_PEPPER), recoveryRequestedAt: null, revision: sql`${pilots.revision} + 1`, updatedAt: new Date() }).where(eq(pilots.id, request.pilot!.id));
+        // Changing credentials leaves the active pilot's save revision valid.
+        await tx.update(pilots).set({ recoveryHash: hashSecret(normalizeRecoveryCode(recoveryCode), config.RECOVERY_PEPPER), recoveryRequestedAt: null, updatedAt: new Date() }).where(eq(pilots.id, request.pilot!.id));
       });
       response.json({ data: { recoveryCode } });
     } catch (error) { next(error); }
@@ -132,11 +133,20 @@ export function createApp(db: Database, config: AppConfig) {
       requireRenameComplete(request);
       const run = runSchema.parse(request.body); if (!isPlausibleRun(run)) throw new ApiError(422, 'IMPLAUSIBLE_RUN', 'Run values exceed accepted game limits');
       const result = await db.transaction(async tx => {
+        // Serialize reconnects before the insert takes a foreign-key lock on the pilot.
+        const [pilot] = await tx.select().from(pilots).where(eq(pilots.id, request.pilot!.id)).for('update');
+        if (!pilot) throw new ApiError(401, 'INVALID_SESSION', 'Pilot no longer exists');
+        if (pilot.suspended) throw new ApiError(403, 'ACCOUNT_SUSPENDED', 'This pilot account is suspended');
+        if (pilot.requiresRename) throw new ApiError(409, 'CALLSIGN_RENAME_REQUIRED', 'Choose a new callsign before continuing');
         const inserted = await tx.insert(runs).values({ id: randomUUID(), pilotId: request.pilot!.id, clientEventId: run.clientEventId, score: run.score, sector: run.sector, wave: run.wave, mode: run.mode, level: run.level, kills: run.kills, bossKills: run.bossKills, clearTime: run.clearTime, titan: run.titan, paradox: run.paradox, eternalLevel: run.eternalLevel }).onConflictDoNothing().returning();
-        if (!inserted[0]) { const current = await tx.select().from(pilots).where(eq(pilots.id, request.pilot!.id)).limit(1); return { pilot: current[0]!, duplicate: true }; }
-        const currentPilot = await tx.select().from(pilots).where(eq(pilots.id, request.pilot!.id)).limit(1);
-        const stale = run.baseRevision !== undefined && run.baseRevision !== currentPilot[0]!.revision;
-        const updated = await tx.update(pilots).set({ ...(stale ? {} : { saveData: run.save }), bestScore: Math.max(currentPilot[0]!.bestScore, run.score), revision: sql`${pilots.revision} + 1`, updatedAt: new Date() }).where(eq(pilots.id, request.pilot!.id)).returning();
+        if (!inserted[0]) return { pilot, duplicate: true };
+        const stale = run.baseRevision !== undefined && run.baseRevision !== pilot.revision;
+        // A guest's historical scores must never restore a pre-import snapshot.
+        const updated = await tx.update(pilots).set({
+          ...(stale || run.scoreOnly ? {} : { saveData: run.save }),
+          bestScore: Math.max(pilot.bestScore, run.score),
+          revision: sql`${pilots.revision} + 1`, updatedAt: new Date(),
+        }).where(eq(pilots.id, request.pilot!.id)).returning();
         const categories: Array<'scores' | 'titan' | 'paradox'> = ['scores']; if (run.titan) categories.push('titan'); if (run.paradox) categories.push('paradox');
         for (const category of categories) {
           const current = await tx.select().from(leaderboardEntries).where(and(eq(leaderboardEntries.pilotId, request.pilot!.id), eq(leaderboardEntries.category, category))).limit(1);

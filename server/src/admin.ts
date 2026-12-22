@@ -147,11 +147,9 @@ export function registerAdminRoutes(app: Express, db: Database, config: AppConfi
         if (!found[0]) throw new ApiError(404, 'PILOT_NOT_FOUND', 'Pilot not found');
         const pilot = found[0], expectedTag = `${pilot.displayName}#${pilot.discriminator}`;
         if (body.confirmTag.toUpperCase() !== expectedTag.toUpperCase()) throw new ApiError(400, 'PILOT_DELETE_CONFIRMATION_MISMATCH', `Type ${expectedTag} to confirm deletion`);
-        const [runTotal, sessionTotal, leaderboardTotal] = await Promise.all([
-          tx.select({ value: count() }).from(runs).where(eq(runs.pilotId, pilotId)),
-          tx.select({ value: count() }).from(sessions).where(eq(sessions.pilotId, pilotId)),
-          tx.select({ value: count() }).from(leaderboardEntries).where(eq(leaderboardEntries.pilotId, pilotId)),
-        ]);
+        const runTotal = await tx.select({ value: count() }).from(runs).where(eq(runs.pilotId, pilotId));
+        const sessionTotal = await tx.select({ value: count() }).from(sessions).where(eq(sessions.pilotId, pilotId));
+        const leaderboardTotal = await tx.select({ value: count() }).from(leaderboardEntries).where(eq(leaderboardEntries.pilotId, pilotId));
         const cascade = { runs: runTotal[0]!.value, sessions: sessionTotal[0]!.value, leaderboardEntries: leaderboardTotal[0]!.value };
         await tx.insert(adminAuditLogs).values({
           id: newId(), adminName: request.adminName!, action: 'pilot.delete', pilotId: null,

@@ -14,16 +14,28 @@ export const recoverPilotSchema = z.object({ recoveryCode: z.string().trim().min
 export const updateSaveSchema = z.object({ save: saveSchema, baseRevision: z.number().int().positive().optional() });
 export const callsignUpdateSchema = z.object({ displayName: callsignSchema });
 export const runSchema = z.object({
+  scoreOnly: z.boolean().optional(),
   clientEventId: z.string().uuid(), score: z.number().int().min(0).max(100_000_000), sector: z.number().int().min(1).max(5), wave: z.number().int().min(1).max(1000),
   mode: z.enum(['standard', 'endless']), level: z.number().int().min(1).max(5), kills: z.number().int().min(0).max(100_000), bossKills: z.number().int().min(0).max(1000),
+  // Older clients submit only the ship tier. XP levels continue beyond tier five.
+  shipLevel: z.number().int().min(6).max(32767).optional(),
   clearTime: z.number().finite().min(0).max(86_400), titan: z.boolean(), paradox: z.boolean().default(false), eternalLevel: z.number().int().min(0).max(10_000).default(0), save: saveSchema, baseRevision: z.number().int().positive().optional(),
 }).refine(run => !run.titan || run.sector === 5, { message: 'Titan records require sector 5', path: ['titan'] })
   .refine(run => !run.paradox || run.titan, { message: 'Paradox records require a Titan clear', path: ['paradox'] })
-  .refine(run => run.eternalLevel === 0 || run.paradox, { message: 'Eternal levels require a Paradox record', path: ['eternalLevel'] });
+  .refine(run => run.eternalLevel === 0 || run.paradox, { message: 'Eternal levels require a Paradox record', path: ['eternalLevel'] })
+  .refine(run => !run.shipLevel || run.level === 5, { message: 'Levels above five require the final ship tier', path: ['shipLevel'] })
+  .transform(({shipLevel, ...run}) => ({...run, level: shipLevel ?? run.level}));
 
 export type RunInput = z.infer<typeof runSchema>;
 export function isPlausibleRun(run: RunInput): boolean {
-  return run.score <= Math.max(2_000_000, run.wave * run.sector * 750_000) && run.bossKills <= (run.mode === 'endless' ? 1000 : 1);
+  // Eternal Breach resets the wave number while keeping the Sovereign score.
+  // The four convergences require 2 + 3 + 4 + 5 kills, then the Sovereign.
+  const bossesBeforeEternal = 2 + 3 + 4 + 5 + 1;
+  const carriedLevels = run.mode === 'endless' && run.paradox
+    ? Math.min(run.eternalLevel, Math.max(0, run.bossKills - bossesBeforeEternal + 1))
+    : 0;
+  const waves = run.wave + 4 * carriedLevels;
+  return run.score <= Math.max(2_000_000, waves * run.sector * 750_000) && run.bossKills <= (run.mode === 'endless' ? 1000 : 1);
 }
 
 export const adminLoginSchema = z.object({ username: z.string().min(2).max(40), password: z.string().min(1).max(200) });
